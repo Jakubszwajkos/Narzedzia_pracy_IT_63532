@@ -1,0 +1,43 @@
+Projekt: Konwerter danych JSON/YAML/XML (Lab 5 i 6)
+Autor: Jakub Szwajkos
+Repozytorium: https://github.com/Jakubszwajkos/Narzedzia_pracy_IT_63532
+
+Opis projektu:
+Program konwertuje dane pomiedzy formatami .json, .yml/.yaml i .xml.
+Dostepne sa dwie wersje:
+1) CLI: uruchamianie z argumentami sciezek plikow
+2) UI: wersja okienkowa, gdzie operacje odczytu i zapisu dzialaja asynchronicznie (watek)
+
+Sposob uruchomienia:
+1) Instalacja zaleznosci:
+   .\installResources.ps1
+2) CLI:
+   python .\project.py pathFile1.x pathFile2.y
+3) UI:
+   python .\project.py --ui
+
+Build EXE:
+1) Lokalnie:
+   pyinstaller --onefile project.py
+2) Automatycznie przez GitHub Actions:
+   workflow: .github/workflows/build-exe.yml
+   - schedule: raz w tygodniu
+   - push na master
+   - workflow_dispatch (recznie)
+   - build na windows-latest
+   - upload artifact z plikiem EXE
+
+Pokrycie zadan:
+- Task0: installResources.ps1
+- Task1: parsowanie argumentow (project.py)
+- Task2: odczyt i walidacja JSON
+- Task3: zapis JSON
+- Task4: odczyt i walidacja YAML
+- Task5: zapis YAML
+- Task6: odczyt i walidacja XML
+- Task7: zapis XML
+- Task8: wersja UI
+- Task9: asynchroniczny odczyt/zapis w UI
+
+Branche w repo:
+master, Task0, Task1, Task2, Task3, Task4, Task5, Task6, Task7, Task8, Task9
