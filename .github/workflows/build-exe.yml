@@ -27,10 +27,11 @@ jobs:
 
       - name: Build EXE
         shell: pwsh
-        run: pyinstaller --onefile project.py
+        run: python -m PyInstaller --onefile --name project project.py
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: data-converter-exe
           path: dist/project.exe
+          if-no-files-found: error
