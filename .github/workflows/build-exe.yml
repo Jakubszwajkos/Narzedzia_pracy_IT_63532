@@ -1,0 +1,36 @@
+name: Build EXE
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies from script
+        shell: pwsh
+        run: .\installResources.ps1
+
+      - name: Build EXE
+        shell: pwsh
+        run: pyinstaller --onefile project.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: data-converter-exe
+          path: dist/project.exe
